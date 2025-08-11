@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Kumar - Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* Light blue-gray background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 3rem 1.5rem; /* More generous padding */
+            box-sizing: border-box;
+        }
+        .resume-container {
+            background-color: #ffffff;
+            border-radius: 1rem; /* More rounded corners */
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 8px 15px -5px rgba(0, 0, 0, 0.08); /* Stronger, softer shadow */
+            max-width: 1000px; /* Wider layout */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #cfd8dc; /* Subtle border */
+            overflow: hidden; /* Ensures rounded corners are respected */
+        }
+        .header-section {
+            background-color: #2c3e50; /* Darker blue-gray header */
+            color: #ffffff;
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db; /* Blue border for the image */
+            box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2); /* White halo effect */
+            margin-bottom: 1.5rem;
+        }
+        .name {
+            font-size: 3.5rem; /* Larger name */
+            font-weight: 800; /* Extra bold */
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .contact-details {
+            font-size: 1.125rem;
+            color: #ecf0f1; /* Lighter text for contact info */
+            margin-top: 1rem;
+        }
+        .contact-details a {
+            color: #85c1e9; /* Light blue for links in header */
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+        .contact-details a:hover {
+            color: #bee3f8; /* Even lighter blue on hover */
+            text-decoration: underline;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar {
+            background-color: #f8f9fa; /* Very light gray for sidebar */
+            padding: 2rem;
+            border-right: 1px solid #f0f0f0; /* Subtle separator */
+        }
+        .content-area {
+            padding: 2rem 3rem; /* Adjusted padding */
+            flex-grow: 1;
+        }
+        .section {
+            margin-bottom: 2.5rem; /* Increased margin between sections */
+            padding-bottom: 0.5rem;
+        }
+        .section-title {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            color: #2c3e50; /* Dark blue-gray */
+            border-bottom: 3px solid #3498db; /* Accent blue */
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .subsection-title {
+            font-size: 1.375rem; /* Slightly larger text-xl */
+            font-weight: 700; /* Bold */
+            color: #34495e; /* Medium dark blue-gray */
+            margin-bottom: 0.5rem;
+        }
+        .text-detail {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .list-disc-custom {
+            list-style-type: disc;
+            margin-left: 2.5rem; /* More indent */
+            line-height: 1.8; /* Improved line height */
+        }
+        .list-disc-custom li {
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+        .icon {
+            margin-right: 0.75rem;
+            color: #3498db; /* Icon color */
+        }
+        .hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .hover-effect:hover {
+            transform: translateY(-5px); /* Lift effect */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Stronger shadow on hover */
+        }
+        
+        @media (min-width: 768px) {
+            .header-section {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+                gap: 2.5rem;
+            }
+            .profile-picture {
+                margin-bottom: 0;
+            }
+            .name-and-title {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .main-content {
+                flex-direction: row; /* Two-column layout */
+            }
+            .sidebar {
+                flex: 0 0 300px; /* Fixed width for sidebar */
+            }
+            .content-area {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .resume-container {
+                padding: 0;
+                border-radius: 0.5rem;
+            }
+            .header-section {
+                padding: 1.5rem;
+            }
+            .name {
+                font-size: 2.5rem;
+            }
+            .profile-picture {
+                width: 100px;
+                height: 100px;
+            }
+            .sidebar, .content-area {
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .subsection-title {
+                font-size: 1.125rem;
+            }
+            .list-disc-custom {
+                margin-left: 1.5rem;
+            }
+            .contact-details {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <img src="vishal.jpg" alt="Vishal Kumar Profile Picture" class="profile-picture">
+            <div class="name-and-title">
+                <h1 class="name">Vishal Kumar</h1>
+                <p class="text-xl font-medium text-blue-300">ARTIFICIAL INTELLIGENCE AND DATA SCIENCE Student</p>
+                <div class="contact-details flex flex-col sm:flex-row gap-2 sm:gap-6 mt-4">
+                    <span class="flex items-center"><i class="fas fa-map-marker-alt icon"></i>Hyderabad, INDIA 509216</span>
+                    <span class="flex items-center"><i class="fas fa-phone icon"></i>+91-9032374977</span>
+                    <span class="flex items-center"><i class="fas fa-envelope icon"></i><a href="mailto:vishalkumar9032374977@gmail.com">vishalkumar9032374977@gmail.com</a></span>
+                    <span class="flex items-center"><i class="fab fa-linkedin icon"></i><a href="https://www.linkedin.com/in/vishal-kumar-7382602a4/" target="_blank">LinkedIn Profile</a></span>
+                    <span class="flex items-center"><i class="fab fa-github icon"></i><a href="https://github.com/vishal-kumar9032" target="_blank">GitHub Profile</a></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Sidebar (Left Column on Desktop) -->
+            <div class="sidebar flex flex-col gap-8">
+                <!-- Summary Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Summary</h2>
+                    <p class="text-gray-700 text-detail">
+                        Motivated professional demonstrating a strong work ethic and adaptability. Proven track record of excelling in unsupervised environments and rapidly mastering new skills. Consistently delivers results through effective problem-solving and initiative.
+                    </p>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="grid grid-cols-1 gap-y-2 text-gray-700">
+                        <ul class="list-disc-custom">
+                            <li>Web development and design</li>
+                            <li>Linux operating system</li>
+                            <li>Containerization with Docker</li>
+                            <li>Python programming</li>
+                            <li>HTML and CSS</li>
+                            <li>SQL database management</li>
+                            <li>Java and JavaScript</li>
+                            <li>Node.js development</li>
+                            <li>Bootstrap framework</li>
+                            <li>Version control with Git</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Languages Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Languages</h2>
+                    <ul class="list-disc-custom text-gray-700 text-detail">
+                        <li>Hindi (Native)</li>
+                        <li>English (Professional Working Proficiency)</li>
+                        <li>Telugu (Professional Working Proficiency)</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Main Content Area (Right Column on Desktop) -->
+            <div class="content-area flex flex-col gap-8">
+                <!-- Education Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Education</h2>
+                    <div class="education-item">
+                        <h3 class="subsection-title">B.Tech/B.E. ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</h3>
+                        <p class="text-gray-800 font-medium">Guru Nanak Institutions Technical Campus Hyderabad, Hyderabad</p>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>Expected: July 2027 | CGPA: 9.3</p>
+                    </div>
+                    <div class="education-item">
+                        <h3 class="subsection-title">Class XII PCM</h3>
+                        <p class="text-gray-800 font-medium">VISHWABHARATHI JUNIOR COLLEGE Telangana</p>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>January 2023 | PERCENTAGE: 96.5%</p>
+                    </div>
+                    <div class="education-item">
+                        <h3 class="subsection-title">Class X</h3>
+                        <p class="text-gray-800 font-medium">OMKAR SAHITHI VIDYALAYA Telangana</p>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>January 2021 | GPA: 8.8</p>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Projects</h2>
+                    <div class="project-item">
+                        <h3 class="subsection-title">DBMS Quiz App</h3>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>March 2025 - May 2025</p>
+                        <p class="text-gray-700 text-detail">This application helps students with quick revision tests for DBMS.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3 class="subsection-title">Javaprep (Web Application)</h3>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>March 2025 - May 2025</p>
+                        <p class="text-gray-700 text-detail">Helpful for exam preparation, integrated with AI for topic summaries.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3 class="subsection-title">Emotion Detection</h3>
+                        <p class="text-gray-600 text-detail flex items-center"><i class="far fa-calendar-alt icon"></i>January 2025 - February 2025</p>
+                        <p class="text-gray-700 text-detail">Detects the emotion of the human face.</p>
+                    </div>
+                </section>
+
+                <!-- Certifications Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Certifications</h2>
+                    <ul class="list-disc-custom text-gray-700 text-detail">
+                        <li>NPTEL course on Python for data science</li>
+                        <li>NPTEL 12-week course on programming in Java</li>
+                        <li>NPTEL 8-week course on Database Management System</li>
+                    </ul>
+                </section>
+
+                 <!-- Achievements Section -->
+                <section class="section hover-effect">
+                    <h2 class="section-title">Achievements</h2>
+                    <ul class="list-disc-custom text-gray-700 text-detail">
+                        <li>College topper in B.Tech/B.E in 1st year AIDS.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
